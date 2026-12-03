@@ -67,4 +67,239 @@ a {
     width: 5vw;
     margin: 10px;
 }
- 
+ /* ===== Общие настройки ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* ===== Контейнеры ===== */
+.conteiner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Шапка ===== */
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    padding: 15px 20px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10;
+}
+
+#logo-img {
+    height: 45px;
+    min-width: 45px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+/* ===== Меню ===== */
+#menu1 > ul {
+    list-style: none;
+    display: flex;
+    gap: 5px;
+}
+
+#menu1 li {
+    position: relative;
+}
+
+#menu1 a {
+    display: block;
+    padding: 10px 18px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: background 0.25s, transform 0.15s;
+}
+
+#menu1 a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ===== Выпадающее подменю ===== */
+#menu1 ul ul {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    padding: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+#menu1 li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#menu1 ul ul a {
+    color: #444;
+    font-size: 15px;
+    padding: 8px 14px;
+}
+
+#menu1 ul ul a:hover {
+    background: #eef1f7;
+    color: #4e4376;
+    transform: none;
+}
+
+/* ===== Контент и сайдбар ===== */
+#content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+#side-bar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== Подвал ===== */
+#footer {
+    background: #2b5876;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+    margin-top: 30px;
+}
+/* ===== Адаптив для телефонов ===== */
+@media (max-width: 768px) {
+
+    /* Шапка: логотип и меню складываются в колонку */
+    #header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+
+    #logo-img {
+        align-self: center;
+        margin-bottom: 10px;
+    }
+
+    /* Меню в столбик, пункты на всю ширину */
+    #menu1 > ul {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    #menu1 a {
+        padding: 12px 14px;
+        text-align: center;
+        border-radius: 8px;
+    }
+
+    /* Подменю больше не «выпадает», а раскрывается внутри */
+    #menu1 ul ul {
+        position: static;      /* вынимаем из абсолютного позиционирования */
+        min-width: 0;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        margin: 4px 0 6px;
+        opacity: 1;            /* всегда видно — на тач-экране hover не работает */
+        visibility: visible;
+        transform: none;
+    }
+
+    #menu1 ul ul a {
+        color: #fff;
+        font-size: 15px;
+    }
+
+    #menu1 ul ul a:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+    }
+
+    /* Отключаем эффект «подпрыгивания» — на тач-экране он лишний */
+    #menu1 a:hover {
+        transform: none;
+    }
+}
+/* ===== Гамбургер-меню ===== */
+
+/* Кнопка и чекбокс по умолчанию скрыты — на десктопе их нет */
+#burger {
+    display: none;
+}
+
+#burger-btn {
+    display: none;
+    font-size: 30px;
+    line-height: 1;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px 12px;
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+
+    /* Кнопка-гамбургер появляется справа от логотипа */
+    #burger-btn {
+        display: block;
+        align-self: flex-end;
+        margin-bottom: 6px;
+    }
+
+    /* Меню по умолчанию спрятано */
+    #menu1 > ul {
+        display: none;
+        width: 100%;
+    }
+
+    /* Раскрываем по тапу на гамбургер */
+    #burger:checked ~ #menu1 > ul {
+        display: flex; /* направление column возьмётся из прошлых мобильных стилей */
+        animation: menu-open 0.3s ease;
+    }
+
+    /* Анимация раскрытия */
+    @keyframes menu-open {
+        from { opacity: 0; transform: translateY(-8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Подменю «Галереи» по-прежнему раскрыто внутри списка */
+    #menu1 ul ul {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+}
